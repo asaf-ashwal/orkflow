@@ -7,16 +7,13 @@ void main(String[] args) {
             "uniform Color checker",
             soldier -> soldier.yearsOfService >= 5,
             soldier -> soldier.uniformColor = "blue",
-            null,
-            soldier -> System.out.printf("hahah good !"),
-            null
-    ); Role r2 = new Role(
+            soldier -> {}
+    );
+    Role r2 = new Role(
             "uniform Color checker",
             soldier -> soldier.yearsOfService >= 5,
             soldier -> soldier.uniformColor = "blue",
-            null,
-            soldier -> System.out.printf("hahah good !"),
-            null
+            soldier -> {}
     );
     System.out.printf(s1.typeOfTraining);
     int n = r2.getId();

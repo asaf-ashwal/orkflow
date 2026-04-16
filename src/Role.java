@@ -16,17 +16,15 @@ public class Role {
             String name,
             Predicate<Soldier> condition,
             Consumer<Soldier> actionForTrue,
-            Integer nextForTrue,
-            Consumer<Soldier> actionForFalse,
-            Integer nextForFalse
+            Consumer<Soldier> actionForFalse
     ) {
         this.id = idCounter++;
         this.name = name;
         this.condition = condition;
         this.actionForTrue = actionForTrue;
-        this.nextForTrue = nextForTrue;
+        this.nextForTrue = null;
         this.actionForFalse = actionForFalse;
-        this.nextForFalse = nextForFalse;
+        this.nextForFalse = null;
     }
 
     //    A function that accepts a soldier and applies the rule to it;
