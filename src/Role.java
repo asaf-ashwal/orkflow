@@ -24,7 +24,16 @@ public class Role {
         this.actionForFalse = actionForFalse;
         this.nextForFalse = nextForFalse;
     }
-public void apply(Soldier soldier){
-        Boolean result = condition.test(soldier);
-}
+
+    //    A function that accepts a soldier and applies the rule to it;
+    public Integer apply(Soldier soldier) {
+        Boolean result = this.condition.test(soldier);
+        if (result) {
+            actionForTrue.accept(soldier);
+            return nextForTrue;
+        } else {
+            actionForFalse.accept(soldier);
+            return nextForFalse;
+        }
+    }
 }
