@@ -2,6 +2,7 @@ import java.util.function.Predicate;
 import java.util.function.Consumer;
 
 public class Role {
+
     private static int idCounter = 0;
 
     private final int id;

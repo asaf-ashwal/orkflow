@@ -18,5 +18,4 @@ void main(String[] args) {
     System.out.printf(s1.typeOfTraining);
     int n = r2.getId();
     System.out.print(n);
-
 }
