@@ -1,7 +1,11 @@
 import java.util.function.Predicate;
 import java.util.function.Consumer;
 
-public class Role {
+public class Rule {
+
+    private static int idCounter = 0;
+
+    private final int id;
     String name;
     Predicate<Soldier> condition;
     Consumer<Soldier> actionForTrue;
@@ -9,20 +13,19 @@ public class Role {
     Consumer<Soldier> actionForFalse;
     Integer nextForFalse;
 
-    public Role(
+    public Rule(
             String name,
             Predicate<Soldier> condition,
             Consumer<Soldier> actionForTrue,
-            Integer nextForTrue,
-            Consumer<Soldier> actionForFalse,
-            Integer nextForFalse
+            Consumer<Soldier> actionForFalse
     ) {
+        this.id = idCounter++;
         this.name = name;
         this.condition = condition;
         this.actionForTrue = actionForTrue;
-        this.nextForTrue = nextForTrue;
+        this.nextForTrue = null;
         this.actionForFalse = actionForFalse;
-        this.nextForFalse = nextForFalse;
+        this.nextForFalse = null;
     }
 
     //    A function that accepts a soldier and applies the rule to it;
@@ -36,4 +39,7 @@ public class Role {
             return nextForFalse;
         }
     }
+    public int getId() {
+        return id;
+    };
 }
