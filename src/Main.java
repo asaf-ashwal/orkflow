@@ -1,5 +1,4 @@
 
-
 void main(String[] args) {
     Soldier s1 = new Soldier(5, "full stack");
 
