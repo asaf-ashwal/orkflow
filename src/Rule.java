@@ -9,9 +9,9 @@ public class Rule {
     String name;
     Predicate<Soldier> condition;
     Consumer<Soldier> actionForTrue;
-    Integer nextForTrue;
+    Rule nextForTrue;
     Consumer<Soldier> actionForFalse;
-    Integer nextForFalse;
+    Rule nextForFalse;
 
     public Rule(
             String name,
@@ -29,7 +29,7 @@ public class Rule {
     }
 
     //    A function that accepts a soldier and applies the rule to it;
-    public Integer apply(Soldier soldier) {
+    public Rule apply(Soldier soldier) {
         Boolean result = this.condition.test(soldier);
         if (result) {
             actionForTrue.accept(soldier);
