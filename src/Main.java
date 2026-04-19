@@ -1,5 +1,5 @@
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+
 void main(String[] args) {
     Soldier s1 = new Soldier(5, "full stack");
 
